@@ -4,6 +4,7 @@ import { Routes, Route, useSearchParams } from 'react-router-dom'
 import MainLayout from './layouts/MainLayout'
 import Home from './pages/Home'
 
+// Temporary component for upcoming pages
 function ComingSoon({ title }) {
   return (
     <section className="min-h-[70vh] flex flex-col items-center justify-center px-6 text-center">
@@ -20,11 +21,22 @@ function ComingSoon({ title }) {
   )
 }
 
+// Temporary Explore page
 function ExplorePreview() {
   const [searchParams] = useSearchParams()
 
   const location = searchParams.get('location')
   const useLocation = searchParams.get('useLocation')
+  const mood = searchParams.get('mood')
+
+  const moodNames = {
+    work: 'Work & Study',
+    date: 'Coffee Date',
+    aesthetic: 'Aesthetic',
+    outdoor: 'Outdoor',
+    alone: 'Me Time',
+    hangout: 'Hangout'
+  }
 
   return (
     <section className="min-h-[70vh] flex flex-col items-center justify-center px-6 text-center">
@@ -33,12 +45,21 @@ function ExplorePreview() {
         Explore Cafés
       </h1>
 
+      {/* Selected Mood */}
+      {mood && (
+        <p className="text-caramel mb-3">
+          Selected mood: {moodNames[mood] || mood}
+        </p>
+      )}
+
+      {/* Searched Location */}
       {location && (
         <p className="text-caramel mb-3">
           Searching for cafés in {location}
         </p>
       )}
 
+      {/* Current Location */}
       {useLocation === 'true' && (
         <p className="text-caramel mb-3">
           Current location discovery coming soon.
@@ -53,6 +74,7 @@ function ExplorePreview() {
   )
 }
 
+// Application Routes
 function App() {
   return (
     <Routes>
