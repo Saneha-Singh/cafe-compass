@@ -2,9 +2,11 @@
 import { Routes, Route } from 'react-router-dom'
 
 import MainLayout from './layouts/MainLayout'
+
 import Home from './pages/Home'
 import Explore from './pages/Explore'
 import Favorites from './pages/Favorites'
+import CafeDetails from './pages/CafeDetails'
 
 // Temporary component for upcoming pages
 function ComingSoon({ title }) {
@@ -34,6 +36,11 @@ function App() {
         <Route
           path="explore"
           element={<Explore />}
+        />
+
+        <Route
+          path="cafe/:id"
+          element={<CafeDetails />}
         />
 
         <Route

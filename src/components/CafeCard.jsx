@@ -1,35 +1,37 @@
 
-import { Heart, Star, MapPin } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
+import {
+  Heart,
+  Star,
+  MapPin,
+  ArrowUpRight
+} from 'lucide-react'
 
-function CafeCard({ cafe, isFavorite = false, onToggleFavorite }) {
+function CafeCard({
+  cafe,
+  isFavorite,
+  onToggleFavorite
+}) {
+
   return (
-    <motion.article
-      whileHover={{ y: -5 }}
-      transition={{ duration: 0.2 }}
-      className="bg-white rounded-2xl overflow-hidden border border-latte/60 shadow-sm hover:shadow-xl transition-shadow duration-300"
-    >
+    <article className="group relative bg-white rounded-2xl overflow-hidden border border-latte/60 shadow-sm hover:shadow-lg transition-all duration-300">
 
       {/* Cafe Image */}
-      <div className="relative h-52 overflow-hidden group">
+      <div className="relative h-52 overflow-hidden">
 
-        <img
-          src={cafe.image}
-          alt={cafe.name}
-          loading="lazy"
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-        />
-
-        {/* Open or Closed Status */}
-        <span
-          className={`absolute top-3 left-3 px-3 py-1.5 rounded-full text-xs font-medium ${
-            cafe.isOpen
-              ? 'bg-green-50 text-green-700'
-              : 'bg-red-50 text-red-600'
-          }`}
+        <Link
+          to={`/cafe/${cafe.id}`}
+          aria-label={`View ${cafe.name}`}
         >
-          {cafe.isOpen ? 'Open now' : 'Closed'}
-        </span>
+
+          <img
+            src={cafe.image}
+            alt={cafe.name}
+            loading="lazy"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+
+        </Link>
 
         {/* Favorite Button */}
         <button
@@ -41,7 +43,7 @@ function CafeCard({ cafe, isFavorite = false, onToggleFavorite }) {
               : `Save ${cafe.name} to favorites`
           }
           aria-pressed={isFavorite}
-          className="absolute top-3 right-3 bg-white/95 p-2.5 rounded-full shadow-sm hover:scale-110 transition-transform"
+          className="absolute top-4 right-4 bg-white/95 rounded-full w-10 h-10 flex items-center justify-center shadow-sm hover:scale-110 transition-transform"
         >
 
           <Heart
@@ -55,76 +57,101 @@ function CafeCard({ cafe, isFavorite = false, onToggleFavorite }) {
 
         </button>
 
+        {/* Opening Status */}
+        <span
+          className={`absolute bottom-3 left-3 px-3 py-1.5 rounded-full text-xs font-medium ${
+            cafe.isOpen
+              ? 'bg-green-50 text-green-700'
+              : 'bg-red-50 text-red-700'
+          }`}
+        >
+          {cafe.isOpen ? 'Open now' : 'Closed'}
+        </span>
+
       </div>
 
       {/* Cafe Information */}
       <div className="p-5">
 
-        <div className="flex items-start justify-between gap-2 mb-2">
+        <p className="text-caramel text-xs font-medium mb-2">
+          {cafe.category}
+        </p>
 
-          <h3 className="font-heading text-xl font-semibold">
+        <div className="flex items-start justify-between gap-2 mb-3">
+
+          <Link
+            to={`/cafe/${cafe.id}`}
+            className="font-heading text-xl font-semibold hover:text-caramel transition-colors"
+          >
             {cafe.name}
-          </h3>
+          </Link>
 
           <div className="flex items-center gap-1 shrink-0">
 
             <Star
-              size={16}
+              size={15}
               className="fill-caramel text-caramel"
             />
 
             <span className="text-sm font-semibold">
-              {cafe.rating.toFixed(1)}
+              {cafe.rating}
             </span>
 
           </div>
 
         </div>
 
-        {/* Category and Price */}
         <div className="flex items-center gap-2 text-sm text-espresso/60 mb-3">
 
-          <span>{cafe.category}</span>
+          <MapPin size={15} className="shrink-0" />
+
+          <span>{cafe.address}</span>
+
+        </div>
+
+        <div className="flex items-center gap-3 text-sm text-espresso/60 mb-4">
+
+          <span>
+            {'₹'.repeat(cafe.priceLevel)}
+          </span>
 
           <span>·</span>
 
-          <span>{'₹'.repeat(cafe.priceLevel)}</span>
+          <span>{cafe.distance} km away</span>
 
         </div>
-
-        {/* Location */}
-        <div className="flex items-center gap-1.5 text-sm text-espresso/60 mb-3">
-
-          <MapPin size={15} className="text-caramel shrink-0" />
-
-          <span>
-            {cafe.address} · {cafe.distance} km
-          </span>
-
-        </div>
-
-        {/* Review Count */}
-        <p className="text-xs text-espresso/50 mb-4">
-          {cafe.reviewCount} reviews
-        </p>
 
         {/* Cafe Tags */}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 mb-5">
 
-          {cafe.tags.map((tag) => (
+          {(cafe.tags || []).slice(0, 3).map((tag) => (
+
             <span
               key={tag}
-              className="bg-ivory text-espresso/75 px-3 py-1 rounded-full text-xs"
+              className="bg-latte/40 text-espresso/80 px-2.5 py-1 rounded-full text-xs"
             >
               {tag}
             </span>
+
           ))}
 
         </div>
 
+        {/* Details Link */}
+        <Link
+          to={`/cafe/${cafe.id}`}
+          className="flex items-center justify-between border-t border-latte/60 pt-4 text-sm font-medium hover:text-caramel transition-colors"
+        >
+
+          View café details
+
+          <ArrowUpRight size={17} />
+
+        </Link>
+
       </div>
 
-    </motion.article>
+    </article>
   )
 }
 
