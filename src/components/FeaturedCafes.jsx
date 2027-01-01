@@ -1,25 +1,14 @@
 
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 
 import CafeCard from './CafeCard'
 import { cafes } from '../data/cafes'
+import { useFavorites } from '../hooks/useFavorites'
 
 function FeaturedCafes() {
-  const [favorites, setFavorites] = useState([])
 
-  const toggleFavorite = (cafeId) => {
-    setFavorites((previousFavorites) => {
-      if (previousFavorites.includes(cafeId)) {
-        return previousFavorites.filter(
-          (id) => id !== cafeId
-        )
-      }
-
-      return [...previousFavorites, cafeId]
-    })
-  }
+  const { isFavorite, toggleFavorite } = useFavorites()
 
   return (
     <section className="bg-latte/25 py-20">
@@ -63,12 +52,14 @@ function FeaturedCafes() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
           {cafes.map((cafe) => (
+
             <CafeCard
               key={cafe.id}
               cafe={cafe}
-              isFavorite={favorites.includes(cafe.id)}
+              isFavorite={isFavorite(cafe.id)}
               onToggleFavorite={toggleFavorite}
             />
+
           ))}
 
         </div>

@@ -4,6 +4,7 @@ import { Routes, Route } from 'react-router-dom'
 import MainLayout from './layouts/MainLayout'
 import Home from './pages/Home'
 import Explore from './pages/Explore'
+import Favorites from './pages/Favorites'
 
 // Temporary component for upcoming pages
 function ComingSoon({ title }) {
@@ -42,7 +43,7 @@ function App() {
 
         <Route
           path="favorites"
-          element={<ComingSoon title="Your Favorites" />}
+          element={<Favorites />}
         />
 
         <Route

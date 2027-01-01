@@ -1,6 +1,7 @@
 
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { useFavorites } from '../hooks/useFavorites'
 import {
   Search,
   MapPin,
@@ -45,8 +46,8 @@ function Explore() {
   // Mobile sidebar state
   const [showFilters, setShowFilters] = useState(false)
 
-  // Temporary favorites state
-  const [favorites, setFavorites] = useState([])
+// Global favorites state
+const { isFavorite, toggleFavorite } = useFavorites()
 
   // Update individual filters
   const handleFilterChange = (name, value) => {
@@ -87,20 +88,6 @@ function Explore() {
     })
   }
 
-  // Toggle favorites
-  const toggleFavorite = (cafeId) => {
-
-    setFavorites((previousFavorites) => {
-
-      if (previousFavorites.includes(cafeId)) {
-        return previousFavorites.filter(
-          (id) => id !== cafeId
-        )
-      }
-
-      return [...previousFavorites, cafeId]
-    })
-  }
 
   // Get filtered and sorted results
   const filteredCafes = filterCafes(
@@ -296,12 +283,12 @@ function Explore() {
 
                 {filteredCafes.map((cafe) => (
 
-                  <CafeCard
-                    key={cafe.id}
-                    cafe={cafe}
-                    isFavorite={favorites.includes(cafe.id)}
-                    onToggleFavorite={toggleFavorite}
-                  />
+                    <CafeCard
+                        key={cafe.id}
+                        cafe={cafe}
+                        isFavorite={isFavorite(cafe.id)}
+                        onToggleFavorite={toggleFavorite}
+                        />
 
                 ))}
 
