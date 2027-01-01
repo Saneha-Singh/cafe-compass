@@ -7,11 +7,17 @@ import Home from './pages/Home'
 import Explore from './pages/Explore'
 import Favorites from './pages/Favorites'
 import CafeDetails from './pages/CafeDetails'
+import Surprise from './pages/Surprise'
+import NotFound from './pages/NotFound'
 
-// Temporary component for upcoming pages
 function ComingSoon({ title }) {
+
   return (
     <section className="min-h-[70vh] flex flex-col items-center justify-center px-6 text-center">
+
+      <p className="text-caramel uppercase tracking-[0.25em] text-xs font-semibold mb-4">
+        Coming soon
+      </p>
 
       <h1 className="font-heading text-5xl mb-4">
         {title}
@@ -26,6 +32,7 @@ function ComingSoon({ title }) {
 }
 
 function App() {
+
   return (
     <Routes>
 
@@ -44,13 +51,18 @@ function App() {
         />
 
         <Route
-          path="find-my-vibe"
-          element={<ComingSoon title="Find My Vibe" />}
+          path="favorites"
+          element={<Favorites />}
         />
 
         <Route
-          path="favorites"
-          element={<Favorites />}
+          path="surprise"
+          element={<Surprise />}
+        />
+
+        <Route
+          path="find-my-vibe"
+          element={<ComingSoon title="Find My Vibe" />}
         />
 
         <Route
@@ -60,7 +72,7 @@ function App() {
 
         <Route
           path="*"
-          element={<ComingSoon title="Page Not Found" />}
+          element={<NotFound />}
         />
 
       </Route>

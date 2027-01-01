@@ -2,6 +2,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
+import { MotionConfig } from 'framer-motion'
 
 import FavoritesProvider from './context/FavoritesProvider'
 
@@ -14,11 +15,15 @@ createRoot(document.getElementById('root')).render(
 
     <BrowserRouter>
 
-      <FavoritesProvider>
+      <MotionConfig reducedMotion="user">
 
-        <App />
+        <FavoritesProvider>
 
-      </FavoritesProvider>
+          <App />
+
+        </FavoritesProvider>
+
+      </MotionConfig>
 
     </BrowserRouter>
 

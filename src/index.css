@@ -43,3 +43,44 @@ button:disabled {
   background-color: var(--color-latte);
   color: var(--color-espresso);
 }
+
+/* Accessible keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--color-espresso);
+  outline-offset: 4px;
+}
+
+/* Prevent images from overflowing */
+img {
+  max-width: 100%;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-caramel);
+  border-radius: 10px;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}

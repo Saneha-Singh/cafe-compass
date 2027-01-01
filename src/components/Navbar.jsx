@@ -8,7 +8,8 @@ import { useFavorites } from '../hooks/useFavorites'
 const navLinks = [
   { name: 'Home', path: '/' },
   { name: 'Explore', path: '/explore' },
-  { name: 'Find My Vibe', path: '/find-my-vibe' }
+  { name: 'Find My Vibe', path: '/find-my-vibe' },
+  { name: 'Surprise Me', path: '/surprise' }
 ]
 
 function Navbar() {

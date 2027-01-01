@@ -1,7 +1,9 @@
 
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+
 import Navbar from '../components/Navbar'
+import Footer from '../components/Footer'
 
 function MainLayout() {
 
@@ -18,13 +20,19 @@ function MainLayout() {
   }, [pathname])
 
   return (
-    <>
+    <div className="min-h-screen flex flex-col">
 
       <Navbar />
 
-      <Outlet />
+      <div className="flex-1">
 
-    </>
+        <Outlet />
+
+      </div>
+
+      <Footer />
+
+    </div>
   )
 }
 
