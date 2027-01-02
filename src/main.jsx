@@ -10,26 +10,35 @@ import LocationProvider from './context/LocationProvider.jsx'
 import App from './App.jsx'
 import './index.css'
 
+import {
+  QueryClient,
+  QueryClientProvider
+} from '@tanstack/react-query'
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 0,
+      gcTime: 0,
+      retry: false,
+      refetchOnWindowFocus: false,
+      refetchOnReconnect: false
+    }
+  }
+})
+
 createRoot(document.getElementById('root')).render(
-
   <StrictMode>
-
-    <BrowserRouter>
-
-      <MotionConfig reducedMotion="user">
-
-        <FavoritesProvider>
-
-          <LocationProvider>
-            <App />
-          </LocationProvider>
-
-        </FavoritesProvider>
-
-      </MotionConfig>
-
-    </BrowserRouter>
-
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <LocationProvider>
+          <FavoritesProvider>
+            <MotionConfig reducedMotion="user">
+              <App />
+            </MotionConfig>
+          </FavoritesProvider>
+        </LocationProvider>
+      </BrowserRouter>
+    </QueryClientProvider>
   </StrictMode>
-
 )
