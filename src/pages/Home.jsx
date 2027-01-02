@@ -5,6 +5,7 @@ import FeaturedCafes from '../components/FeaturedCafes'
 import VibeSection from '../components/VibeSection'
 import SurpriseSection from '../components/SurpriseSection'
 import HowItWorks from '../components/HowItWorks'
+import LocationBanner from '../components/LocationBanner'
 
 function Home() {
 
@@ -12,6 +13,8 @@ function Home() {
     <main>
 
       <Hero />
+
+      <LocationBanner />
 
       <MoodCategories />
 

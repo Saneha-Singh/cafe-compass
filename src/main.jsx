@@ -5,6 +5,7 @@ import { BrowserRouter } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
 
 import FavoritesProvider from './context/FavoritesProvider'
+import LocationProvider from './context/LocationProvider.jsx'
 
 import App from './App.jsx'
 import './index.css'
@@ -19,7 +20,9 @@ createRoot(document.getElementById('root')).render(
 
         <FavoritesProvider>
 
-          <App />
+          <LocationProvider>
+            <App />
+          </LocationProvider>
 
         </FavoritesProvider>
 

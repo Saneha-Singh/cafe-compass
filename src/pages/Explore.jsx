@@ -18,12 +18,13 @@ import {
   defaultFilters,
   filterCafes
 } from '../utils/cafeFilters'
+import useLocationContext from '../hooks/useLocationContext'
 
 function Explore() {
 
   const [searchParams, setSearchParams] = useSearchParams()
 
-  const location = searchParams.get('location')
+  // const location = searchParams.get('location')
   const useLocation = searchParams.get('useLocation')
   const selectedMood = searchParams.get('mood') || 'all'
 
@@ -96,6 +97,7 @@ const { isFavorite, toggleFavorite } = useFavorites()
     filters,
     sortBy
   )
+  const { location } = useLocationContext()
 
   return (
     <div className="min-h-screen bg-ivory">
@@ -125,8 +127,8 @@ const { isFavorite, toggleFavorite } = useFavorites()
               <MapPin size={17} className="text-caramel" />
 
               {location
-                ? `Selected location: ${location}`
-                : 'Current location selected'}
+                ? location.displayName
+                : 'No location selected'}
 
             </div>
           )}

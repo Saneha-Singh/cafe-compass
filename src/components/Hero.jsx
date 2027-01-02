@@ -1,8 +1,15 @@
 
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { MapPin, Search, LocateFixed, ArrowDown } from 'lucide-react'
+import {
+  MapPin,
+  Search,
+  LocateFixed,
+  ArrowDown,
+  LoaderCircle
+} from 'lucide-react'
 import { motion } from 'framer-motion'
+import useLocationContext from '../hooks/useLocationContext'
 
 import heroImage from '../assets/hero-cafe.jpg'
 
@@ -10,6 +17,13 @@ function Hero() {
   const [location, setLocation] = useState('')
   const navigate = useNavigate()
 
+  const {
+    detectLocation,
+    loading,
+    error
+  } = useLocationContext()
+
+  // Manual location search
   const handleSearch = (event) => {
     event.preventDefault()
 
@@ -20,8 +34,13 @@ function Hero() {
     )
   }
 
-  const handleCurrentLocation = () => {
-    navigate('/explore?useLocation=true')
+  // Detect user's current location
+  const handleCurrentLocation = async () => {
+    const detectedLocation = await detectLocation()
+
+    if (detectedLocation) {
+      navigate('/explore?location=current')
+    }
   }
 
   return (
@@ -88,7 +107,8 @@ function Hero() {
           <button
             type="submit"
             aria-label="Search cafes"
-            className="bg-espresso text-white rounded-full p-4 hover:bg-caramel transition-colors"
+            disabled={loading}
+            className="bg-espresso text-white rounded-full p-4 hover:bg-caramel transition-colors disabled:opacity-50"
           >
             <Search size={21} />
           </button>
@@ -97,12 +117,48 @@ function Hero() {
 
         {/* Current Location Button */}
         <button
+          type="button"
           onClick={handleCurrentLocation}
-          className="inline-flex items-center gap-2 mt-6 text-sm text-ivory/90 hover:text-white transition-colors"
+          disabled={loading}
+          aria-describedby="location-disclosure"
+          className="inline-flex items-center gap-2 mt-6 text-sm text-ivory/90 hover:text-white transition-colors disabled:opacity-60"
         >
-          <LocateFixed size={17} />
-          Use my current location
+
+          {loading ? (
+            <>
+              <LoaderCircle
+                size={17}
+                className="animate-spin"
+              />
+              Detecting location...
+            </>
+          ) : (
+            <>
+              <LocateFixed size={17} />
+              Use my current location
+            </>
+          )}
+
         </button>
+
+        {/* Location Privacy Notice */}
+        <p
+          id="location-disclosure"
+          className="text-xs text-white/70 mt-2"
+        >
+          Your coordinates are shared with BigDataCloud
+          to identify your city when you use your current location.
+        </p>
+
+        {/* Location Error Message */}
+        {error && (
+          <p
+            role="alert"
+            className="text-sm text-red-200 mt-3"
+          >
+            {error}
+          </p>
+        )}
 
       </motion.div>
 
